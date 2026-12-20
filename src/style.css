@@ -206,6 +206,8 @@ td wje-badge { display: inline-block; font-weight: 545; }
 .empty p { margin: 8px 0 16px; }
 footer { font-size: 12px; padding: 18px 0; color: var(--muted); }
 footer a { font-weight: 550; }
+/* Keep the dialog header and footer fixed when focusing a field below the fold. */
+wje-dialog.scroll-body::part(dialog) { overflow: clip; }
 #drawer { flex: none; width: 0; }
 #detail { height: 100%; overflow: auto; padding: 25px; background: var(--paper); }
 #detail h4 { font-size: 15px; font-weight: 630; margin: 26px 0 10px; }

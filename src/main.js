@@ -19,6 +19,9 @@ async function startDashboard() {
     const shortcuts = { Pending: ['Pending', 'clock-hour-4'], Refunded: ['Refunded', 'receipt-refund'] };
     const state = { view: 'overview', days: 30, query: '', status: 'All', sort: '', ascending: false, page: 0 };
     const orders = createData();
+    let storage;
+    try { storage = sessionStorage; } catch { /* Local files may have storage disabled. */ }
+    const directory = createDirectory(orders, storage);
     const original = new Map(orders.map(o => [o.id, o.status]));
     let report, rows, selected, returnFocus;
     let changes = {};
@@ -39,9 +42,10 @@ async function startDashboard() {
     function announce(text, headline = 'Forma') {
         const saved = headline !== 'Forma';
         const toast = Object.assign(document.createElement('wje-toast'), {
-            headline, textContent: text, color: saved ? 'success' : 'primary', icon: saved ? 'circle-check' : 'info-circle',
-            stackPosition: 'bottom-center', duration: 3000, closable: true,
+            headline, textContent: text, color: saved ? 'success' : 'primary',
+            stackPosition: narrow.matches ? 'top-center' : 'bottom-center', duration: 3000, closable: true,
         });
+        toast.insertAdjacentHTML('afterbegin', icon(saved ? 'circle-check' : 'info-circle', 'media'));
         toast.start();
     }
 
@@ -121,7 +125,7 @@ async function startDashboard() {
         else highlightNav();
         const dates = get('dates');
         dates.textContent = date(report.series[0].date) + ' – ' + date(report.series.at(-1).date, true);
-        if (Object.keys(changes).length || offers.hasOffers()) {
+        if (Object.keys(changes).length || offers.hasOffers() || directory.hasChanges()) {
             dates.insertAdjacentHTML('beforeend', ' <wje-button id="reset" fill="link" color="primary">Reset demo</wje-button>');
         }
     }
@@ -156,7 +160,18 @@ async function startDashboard() {
 
     function openDetail(row) {
         selected = row;
-        renderDetail(get('detail'), row, report.current);
+        if (row.id) renderOrder(get('detail'), row);
+        else renderCustomer(get('detail'), row, report, directory.get(row.customerId), () => {
+            editCustomer(row, directory, () => {
+                render();
+                const current = records(report.current, 'customers').find(item => item.customerId === row.customerId);
+                if (selected === row) {
+                    openDetail(current);
+                    requestAnimationFrame(() => get('edit-customer')?.focus({ preventScroll: true }));
+                }
+                announce(current.customer, 'Customer saved');
+            });
+        });
         app.inert = true;
         if (!drawer.isOpen) drawer.open();
         else get('detail').focus();
@@ -306,14 +321,17 @@ async function startDashboard() {
         }
     }
 
-    app.addEventListener('click', event => {
-        const purchase = event.target.closest('forma-product a.purchase');
+    document.addEventListener('click', event => {
+        const purchase = event.target.closest('a.purchase');
         if (purchase && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
             event.preventDefault();
             history.pushState({fromTable: true}, '', purchase.hash);
             route();
             return;
         }
+    });
+
+    app.addEventListener('click', event => {
         activate(event.target);
         if (event.target.closest('.brand')) toggleNav(false);
         const sort = event.target.closest('[data-sort]')?.dataset.sort;
@@ -327,7 +345,7 @@ async function startDashboard() {
     });
 
     document.addEventListener('keydown', event => {
-        if (get('offer-editor')) return;
+        if (get('offer-editor') || get('customer-editor')) return;
         if (event.key === 'Escape') {
             if (sidebar.classList.contains('open')) toggleNav(false);
             else if (selected && !get('payment')?.classList.contains('active')) closeDetail();
@@ -396,6 +414,7 @@ async function startDashboard() {
                 for (const order of orders) order.status = original.get(order.id);
                 changes = {};
                 offers.clearOffers();
+                directory.reset();
                 rememberChanges();
                 render();
                 outlet.querySelector('forma-product')?.draw();

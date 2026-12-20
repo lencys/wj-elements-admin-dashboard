@@ -11,7 +11,7 @@ const labels = {
 };
 
 function rowId(row) {
-    return row.id || slug(row.email || row.product);
+    return row.id || row.customerId || slug(row.email || row.product);
 }
 
 function picture(product) {
@@ -84,32 +84,19 @@ function facts(items) {
     return `<dl>${Object.entries(items).map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeText(value)}</dd></div>`).join('')}</dl>`;
 }
 
-/** Details use the same order records as the totals and CSV export. */
-function renderDetail(host, row, orders) {
-    const image = row.id ? picture(row.product) : person(row.customer);
-    const title = row.id || row.customer;
-    const type = row.id ? 'Order' : 'Customer';
-    const related = row.id ? [] : orders.filter(o => o.email === row.email);
-    host.innerHTML = `<h2 id="detail-title">${type} details</h2>
-        <div class="subject">${image}<div><h3>${escapeText(title)}</h3>
-            <p>${row.id ? date(row.date, true) : escapeText(row.email)}</p></div>
-            ${row.id ? badge(row.status) : ''}</div>
-        ${row.id ? `
-            <h4>Purchase</h4>
-            ${facts({ Product: row.product, Quantity: row.quantity, 'Unit price': money(row.total / row.quantity),
-                Channel: row.channel, Total: money(row.total) })}
-            <h4>Customer</h4>
-            ${facts({ Name: row.customer, Email: row.email, City: row.city })}
-            <h4>Payment status</h4>
-            ${statusSelect(row.status, 'payment')}
-            <p>Changes affect demo data in this browser only.</p>
-            <div class="actions"><wje-button id="cancel">Cancel</wje-button>
-                <wje-button color="primary" id="save">Save changes</wje-button></div>`
-            : `<h4>Selected period</h4>
-            ${facts({ City: row.city, Orders: row.count, Revenue: money(row.revenue) })}
-            <h4>Orders (${related.length})</h4>
-            ${related.map(order => `<a class="purchase" href="#/orders/${order.id}">
-                <span>${order.id}<small>${date(order.date, true)}</small></span>${badge(order.status)}
-                <b>${money(order.total)}</b>${icon('chevron-right')}</a>`).join('')}`}`;
+function renderOrder(host, row) {
+    host.innerHTML = `<h2 id="detail-title">Order details</h2>
+        <div class="subject">${picture(row.product)}<div><h3>${escapeText(row.id)}</h3>
+            <p>${date(row.date, true)}</p></div>${badge(row.status)}</div>
+        <h4>Purchase</h4>
+        ${facts({ Product: row.product, Quantity: row.quantity, 'Unit price': money(row.total / row.quantity),
+            Channel: row.channel, Total: money(row.total) })}
+        <h4>Customer</h4>
+        ${facts({ Name: row.customer, Email: row.email, City: row.city })}
+        <h4>Payment status</h4>
+        ${statusSelect(row.status, 'payment')}
+        <p>Changes affect demo data in this browser only.</p>
+        <div class="actions"><wje-button id="cancel">Cancel</wje-button>
+            <wje-button color="primary" id="save">Save changes</wje-button></div>`;
     host.scrollTop = 0;
 }

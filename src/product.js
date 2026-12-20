@@ -1,3 +1,17 @@
+// Product copy stays separate from sales data and follows the same slug as the artwork.
+const descriptions = {
+    'arc-floor-lamp': 'A slender curved stem brings light over a reading chair while the base stays tucked beside it. Turn the shade to aim the light at your book.',
+    'cove-lounge-chair': 'Rounded arms wrap around a deep seat in warm terracotta. Pair it with the Arc floor lamp to turn a quiet corner into a reading nook.',
+    'halo-vase': 'A ring of sea-green ceramic frames an open centre. Try a single stem in the narrow neck or leave the vase empty on a sunny windowsill.',
+    'oak-side-table': 'A round oak top sits on a fluted base. The small footprint leaves room beside a sofa for a cup of coffee and the book you’re reading.',
+    'linen-pendant': 'A folded linen shade softens the light above a table. Hang one over a small dining area or use a pair along a kitchen island.',
+    'ridge-shelf': 'Open shelves give books and everyday pieces a home without hiding the wall behind them. Keep larger baskets on the bottom shelf.',
+    'loop-stool': 'A round seat rests on a continuous loop of dark metal. Slide it under a desk between visits or pull it up for an extra guest.',
+    'pebble-mirror': 'A slim frame follows the outline of a river stone. Hang it above a narrow console to reflect natural light into the hallway.',
+    'forma-desk': 'A simple writing desk with a generous work surface and slim legs. Leave one end clear for a notebook or a small task lamp.',
+    'dune-cushion': 'Soft bands of sand and amber run across a textured cover. Mix it with plain linen or use it to pick up the tones of a terracotta chair.',
+};
+
 // The route owns the page. A promotion changes its preview, never historical order totals.
 function renderProduct(host, product, orders, days, { saved, showOrders, download }) {
     const name = product.product;
@@ -43,10 +57,11 @@ function renderProduct(host, product, orders, days, { saved, showOrders, downloa
                         <small>${sku}</small><wje-copy-button value="${sku}" label="Copy SKU" tooltip></wje-copy-button>
                     </div>
                     <h1 tabindex="-1">${escapeText(name)}</h1>
+                    ${descriptions[id] ? `<p>${escapeText(descriptions[id])}</p>` : ''}
                     <div class="product-price">
                         <strong>${money(price)}</strong>
                         ${offer?.active ? `<s>${money(product.price)}</s>` : ''}
-                        ${offer ? `<wje-badge color="primary" style="--wje-color-primary-2:${offer.color};--wje-color-primary-9:white">${offer.active ? offer.discount + '% off' : 'Paused'}</wje-badge>` : ''}
+                        ${offer ? `<wje-badge color="primary" style="${offers.badgeStyle(offer.color)}">${offer.active ? offer.discount + '% off' : 'Paused'}</wje-badge>` : ''}
                     </div>
                     <wje-button id="promotion" color="primary">${icon('tag')}${offer ? 'Edit' : 'Create'} promotion</wje-button>
                     <div class="sales">

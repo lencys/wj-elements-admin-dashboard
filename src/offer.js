@@ -1,16 +1,32 @@
 // Promotions stay in this tab. The demo never sends selected files to a server.
 const offers = (() => {
     const palette = ['#674ceb', '#2259b3', '#087456', '#a34a08', '#b32952'];
+    const isHex = value => typeof value === 'string' && /^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(value);
     const storageKey = 'forma.offers';
     let saved = new Map();
     try { saved = new Map(JSON.parse(sessionStorage.getItem(storageKey))); } catch { /* Storage is optional. */ }
 
     function getOffer(product) {
         const offer = saved.get(slug(product.product));
-        if (!offer || !palette.includes(offer.color) || !Number.isInteger(offer.discount) ||
-            offer.discount < 5 || offer.discount > 60 || offer.discount % 5 || typeof offer.active !== 'boolean' ||
-            (offer.image && !/^data:image\/jpeg;base64,[a-z0-9+/]+=*$/i.test(offer.image))) return null;
+        if (!offer || !isHex(offer.color) || typeof offer.active !== 'boolean') return null;
+        const { discount, image } = offer;
+        if (!Number.isInteger(discount) || discount < 5 || discount > 60 || discount % 5) return null;
+        if (image != null && (typeof image !== 'string' || !/^data:image\/jpeg;base64,[a-z0-9+/]+=*$/i.test(image))) return null;
         return offer;
+    }
+
+    // Choose the higher contrast text after blending the badge over each theme's paper.
+    function badgeStyle(color) {
+        if (!isHex(color)) return '';
+        const [r, g, b, alpha = 255] = color.slice(1).match(/../g).map(hex => parseInt(hex, 16));
+        function textOn(background) {
+            const [red, green, blue] = [r, g, b].map((channel, i) => {
+                const value = (channel * alpha + background[i] * (255 - alpha)) / 255 ** 2;
+                return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+            });
+            return red * 0.2126 + green * 0.7152 + blue * 0.0722 > 0.179 ? '#000' : '#fff';
+        }
+        return `--wje-color-primary-2:${color};--on-light:${textOn([255, 255, 255])};--on-dark:${textOn([27, 32, 48])}`;
     }
 
     function clearOffers() {
@@ -44,32 +60,37 @@ const offers = (() => {
         dialog.headline = previous ? 'Edit promotion' : 'Create promotion';
         dialog.innerHTML = `
             <form aria-label="Product promotion">
-                <div class="offer-preview">
-                    <div class="offer-photo"></div>
-                    <div>
-                        <wje-badge color="primary"></wje-badge>
-                        <h3>${escapeText(product.product)}</h3>
-                        <output></output> <s>${money(product.price)}</s>
-                    </div>
-                </div>
-                <div class="actions">
-                    <b>Discount <span></span></b>
-                    <wje-toggle color="primary" ${draft.active ? 'checked' : ''}>Active</wje-toggle>
-                </div>
-                <wje-slider min="5" max="60" step="5" value="${draft.discount}" aria-label="Discount percentage"></wje-slider>
                 <div class="offer-options">
-                    <div>
-                        <b>Badge color</b>
-                        <wje-color-picker no-controls no-color-area color="${draft.color}" swatches="${palette}" aria-label="Badge color"></wje-color-picker>
+                    <div class="offer-design">
+                        <div class="offer-preview">
+                            <div class="offer-photo"></div>
+                            <div>
+                                <wje-badge color="primary"></wje-badge>
+                                <h3>${escapeText(product.product)}</h3>
+                                <output></output> <s>${money(product.price)}</s>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <b>Discount <span></span></b>
+                            <wje-toggle color="primary" ${draft.active ? 'checked' : ''}>Active</wje-toggle>
+                        </div>
+                        <wje-slider min="5" max="60" step="5" value="${draft.discount}" aria-label="Discount percentage"></wje-slider>
                     </div>
-                    <div>
-                        <b>Optional photo</b>
-                        <wje-file-upload auto-process-files="false" accepted-types="image/jpeg,image/png,image/webp" max-file-size="4" max-files="1" label="Choose photo">
-                            <small>JPG, PNG or WebP up to 4 MB</small>
-                        </wje-file-upload>
-                        <wje-button id="offer-original" fill="link" hidden>Use original photo</wje-button>
+                    <div class="offer-color">
+                        <b>Badge color</b>
+                        <wje-color-picker input-editable color="${draft.color}" swatches="${palette}" aria-label="Badge color"></wje-color-picker>
                         <small role="alert"></small>
                     </div>
+                </div>
+                <div class="offer-upload">
+                    <div class="actions">
+                        <b>Optional photo</b>
+                        <wje-button id="offer-original" fill="link" hidden>Use original photo</wje-button>
+                    </div>
+                    <wje-file-upload auto-process-files="false" accepted-types="image/jpeg,image/png,image/webp" max-file-size="4" max-files="1" label="Choose photo">
+                        <small>Drop a JPG, PNG or WebP here (up to 4 MB)</small>
+                    </wje-file-upload>
+                    <small role="alert"></small>
                 </div>
                 <small>Saved in this tab only. Past orders stay unchanged.</small>
             </form>
@@ -80,12 +101,14 @@ const offers = (() => {
         const find = selector => dialog.querySelector(selector);
         const save = find('#offer-save');
         const badge = find('wje-badge');
-        const error = find('[role=alert]');
+        const error = find('.offer-upload [role=alert]');
+        const picker = find('wje-color-picker');
+        const colorError = find('.offer-color [role=alert]');
         const original = find('#offer-original');
 
         function preview() {
             find('b span').textContent = draft.discount + '%';
-            badge.style.setProperty('--wje-color-primary-2', draft.color);
+            badge.style.cssText = badgeStyle(draft.color);
             badge.textContent = draft.active ? draft.discount + '% off' : 'Paused';
             find('output').textContent = money(promotionPrice(product.price, draft.discount));
         }
@@ -107,9 +130,17 @@ const offers = (() => {
             draft.active = event.target.checked;
             preview();
         });
-        find('wje-color-picker').addEventListener('wje-color-picker:select', event => {
-            draft.color = event.detail.value.hex;
+        picker.addEventListener('wje-color-picker:select', event => {
+            const {hex, hex8} = event.detail.value;
+            draft.color = hex8.endsWith('ff') ? hex : hex8;
+            colorError.textContent = '';
+            save.disabled = original.disabled;
             preview();
+        });
+        picker.addEventListener('wje-input:input', event => {
+            const value = event.detail.value.trim().replace(/^#/, '');
+            colorError.textContent = isHex('#' + value) ? '' : 'Enter a 6 or 8 digit hex color.';
+            save.disabled = original.disabled || !!colorError.textContent;
         });
         dialog.addEventListener('wje-file-upload:files-added', async event => {
             const files = event.detail;
@@ -130,7 +161,8 @@ const offers = (() => {
             } catch {
                 error.textContent = 'Cannot open this photo. Try another image.';
             } finally {
-                uploader.inert = original.disabled = save.disabled = false;
+                uploader.inert = original.disabled = false;
+                save.disabled = !!colorError.textContent;
             }
         });
         original.addEventListener('wje-button:click', () => {
@@ -151,6 +183,9 @@ const offers = (() => {
         };
         showPhoto();
         preview();
+        // The picker measures its color area on first render, once the dialog is visible.
+        picker.remove();
+        dialog.afterOpen = () => colorError.before(picker);
         document.body.append(dialog);
         await dialog.updateComplete;
         window.addEventListener('popstate', cancel);
@@ -161,5 +196,5 @@ const offers = (() => {
         dialog.onOpen();
     }
 
-    return { openOffer, getOffer, clearOffers, hasOffers: () => saved.size > 0 };
+    return { openOffer, getOffer, clearOffers, badgeStyle, hasOffers: () => saved.size > 0 };
 })();

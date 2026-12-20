@@ -11,7 +11,7 @@ A free store dashboard built with [WJ Elements](https://github.com/lencys/wj-ele
 ## Try a promotion and a payment
 
 1. Open **Products** and select the [Cove lounge chair](https://lencys.github.io/wj-elements-admin-dashboard/#/products/cove-lounge-chair). Click **Create promotion** and move the slider from 15% to 20%. The preview drops from $269 to $215.20.
-2. Choose a badge color, optionally add a photo, and click **Save promotion**. The success message confirms your change. Use **Edit promotion** to pause it.
+2. Pick a badge color on the spectrum or enter a hex code such as `#087456`. Try the opacity slider and optionally add a photo. Click **Save promotion** and look for the confirmation toast. Use **Edit promotion** to pause it.
 3. Open **ORD-10427** under **Recent orders**. This buyer ordered before the promotion, so the amount is still $269. Set the payment to **Paid** and save. Revenue increases by the original $269.
 4. Click **Reset demo** at the bottom of the page to clear your edits.
 
@@ -19,9 +19,19 @@ A free store dashboard built with [WJ Elements](https://github.com/lencys/wj-ele
 
 Press **⌘ K** or **Ctrl K** to search and **Esc** to close a detail panel. Focus the revenue chart and use the arrow keys to compare individual days. **Actions** on a product lets you view or export just its orders.
 
+## Edit a customer
+
+1. Select [Alice Shannon](https://lencys.github.io/wj-elements-admin-dashboard/#/customers/alice-shannon-example-com) in **Customers**. **Profile** shows her contact details, preferences and delivery instructions.
+2. Click **Edit**, change her city and choose how to reach her. Try **Phone** with an empty number to see validation. Supply a number, then click **Save changes**. Her orders now show the new city.
+3. Switch to **Orders** and select a purchase. Press **Esc** to return to the same tab. The order amounts stay unchanged.
+
+[Profile](docs/customer.png) · [Order history](docs/customer-orders.png) · [Edit form](docs/edit-customer.png)
+
 ## Make it yours
 
 Start small with the [single-file discount example](examples/discount.html) or change the store name beside the logo in [index.html](index.html). Save and refresh your browser. The full app uses local classic scripts so the browser can open the files directly from disk. Only the WJ module and its assets come from the versioned CDN.
+
+The slider example uses ordinary HTML. In the full app, two HTML `<template>` elements delay startup. The dashboard waits for the WJ translations to load and the router waits for its URL prefix. Inside `wje-select`, a smaller template supplies the check mark for the selected option.
 
 | To change | Start here |
 | --- | --- |
@@ -31,6 +41,7 @@ Start small with the [single-file discount example](examples/discount.html) or c
 | Revenue chart, sparklines and channel shares | [src/charts.js](src/charts.js) |
 | Search, grouping and CSV columns | [src/records.js](src/records.js) |
 | Tables and sliding panels | [src/views.js](src/views.js) |
+| Customer tabs, edit dialog and profile data | [src/customer.js](src/customer.js), [src/customer.css](src/customer.css), [src/customers.js](src/customers.js) |
 | Product page, photo, sales and FAQ | [src/product.js](src/product.js), [products](products) |
 | Promotion dialog and local photo preview | [src/offer.js](src/offer.js), [src/offer.css](src/offer.css) |
 | Currency, dates and escaping | [src/format.js](src/format.js) |
@@ -39,12 +50,13 @@ To deploy, copy `index.html`, `forma.svg`, `LICENSE` and the `src`, `products`, 
 
 ### Connect your own data
 
-Replace `createData()` in [src/main.js](src/main.js) with your data source. Return orders sorted newest first, with one product per order, unique stable IDs, ISO calendar dates and amounts in integer USD cents. Include the previous period for comparisons. The 90-day report uses 180 days of history ending on the latest order.
+Replace `createData()` in [src/main.js](src/main.js) with your data source. Return orders sorted newest first, with one product per order, unique stable IDs, ISO calendar dates and amounts in integer USD cents. Use the same URL-safe `customerId` for all orders from a buyer, even after their email changes. Replace the sample preferences and delivery notes in [src/customers.js](src/customers.js) with your profile data. Include the previous period for comparisons. The 90-day report uses 180 days of history ending on the latest order.
 
 ```json
 {
   "id": "ORD-10428",
   "date": "2026-12-20",
+  "customerId": "olivia-martin-example-com",
   "customer": "Olivia Martin",
   "email": "olivia.martin@example.com",
   "city": "Portland",
@@ -59,7 +71,7 @@ Replace `createData()` in [src/main.js](src/main.js) with your data source. Retu
 
 Revenue, units sold and average order value count paid orders. Order counts and unique customers include all statuses. **Export CSV** includes all matching rows in the current sort order, across pages. From Overview it exports orders for the full selected period.
 
-The bundled data is synthetic. Status edits live in local storage for the current demo day. Promotions and photo thumbnails stay in session storage for this tab. The theme preference persists across visits. If the browser restricts storage, edits last until you reload. Replace demo persistence with your own authenticated API and validate records and permissions on your server before connecting real customer data.
+The bundled data is synthetic. Status edits live in local storage for the current demo day. Customer edits, promotions and photo thumbnails stay in session storage for this tab. The theme preference persists across visits. If the browser restricts storage, edits last until you reload. Replace demo persistence with your own authenticated API and validate records and permissions on your server before connecting real customer data.
 
 ## License
 

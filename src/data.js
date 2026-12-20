@@ -91,6 +91,7 @@ function createData(today = new Date()) {
             const email = customer.toLowerCase().replace(' ', '.') + '@example.com';
             orders.push({
                 id: 'ORD-' + String(10428 - index).padStart(5, '0'), date, customer, email, city,
+                customerId: email.replace(/[^a-z0-9]+/g, '-'),
                 product, category, quantity, total: quantity * price, status, channel,
             });
         }
@@ -104,7 +105,7 @@ function totals(orders) {
     return {
         revenue,
         orders: orders.length,
-        customers: new Set(orders.map(order => order.email)).size,
+        customers: new Set(orders.map(order => order.customerId || order.email)).size,
         average: paid.length ? Math.round(revenue / paid.length) : 0,
     };
 }

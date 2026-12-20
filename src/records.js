@@ -12,8 +12,8 @@ function records(orders, view, query = '', status = 'All') {
     }
 
     const groups = new Map();
-    for (const { customer, email, city, date, product, category, quantity, total, status } of orders) {
-        const key = products ? product : email;
+    for (const { customerId, customer, email, city, date, product, category, quantity, total, status } of orders) {
+        const key = products ? product : customerId || email;
         if (!groups.has(key)) {
             groups.set(key, products
                 ? { product, category, price: total / quantity, count: 0, revenue: 0 }
@@ -21,6 +21,7 @@ function records(orders, view, query = '', status = 'All') {
         }
         const row = groups.get(key);
         if (!products) {
+            if (customerId) row.customerId = customerId;
             row.count++;
             if (date > row.date) row.date = date;
         }
@@ -49,7 +50,8 @@ const productColumns = {
 
 function csvCell(key, value) {
     if (['total', 'price', 'revenue'].includes(key)) return (value / 100).toFixed(2);
-    const text = String(value);
+    // Customer fields are editable. Keep formula-like values as text in spreadsheets.
+    const text = /^\s*[=+@-]/.test(value) ? "'" + value : String(value);
     return /[",\r\n]/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text;
 }
 
