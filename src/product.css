@@ -21,8 +21,10 @@ wje-split-view.product-intro {
     justify-content: safe center;
 }
 .product-ref, .product-price, .sales { display: flex; gap: 12px; align-items: center; }
-.product-ref { gap: 8px; }
-.product-ref small { margin-left: 5px; letter-spacing: .03em; }
+.product-ref { gap: 5px; white-space: nowrap; }
+/* Keep the pointer on the button while the clipboard SVG changes to a check mark. */
+.product-ref wje-copy-button { position: relative; }
+.product-ref wje-copy-button::after { content: ''; position: absolute; inset: 0; }
 .product-info h1 { margin-block: 12px 5px; font-size: clamp(24px, 5.5cqi, 36px); }
 .product-info p { color: var(--text); font-size: 14px; max-width: 62ch; line-height: 1.6; }
 .product-price { margin: 14px 0 16px; flex-wrap: wrap; }

@@ -54,7 +54,10 @@ function renderProduct(host, product, orders, days, { saved, showOrders, downloa
                 <div slot="end" class="product-info">
                     <div class="product-ref">
                         <wje-badge>${escapeText(product.category)}</wje-badge>
-                        <small>${sku}</small><wje-copy-button value="${sku}" label="Copy SKU" tooltip></wje-copy-button>
+                        <small>${sku}</small>
+                        <wje-tooltip content="Copy SKU">
+                            <wje-copy-button value="${sku}" label="Copy SKU"></wje-copy-button>
+                        </wje-tooltip>
                     </div>
                     <h1 tabindex="-1">${escapeText(name)}</h1>
                     ${descriptions[id] ? `<p>${escapeText(descriptions[id])}</p>` : ''}
