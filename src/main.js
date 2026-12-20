@@ -231,7 +231,11 @@ function saveOrder() {
     render();
 }
 
-drawer.addEventListener('wje-sliding-container:open', () => get('detail').focus());
+drawer.addEventListener('wje-sliding-container:open', () => {
+    // Escape or browser Back may arrive while the opening animation is still running.
+    if (!selected) drawer.close();
+    else get('detail').focus();
+});
 drawer.addEventListener('wje-sliding-container:afterClose', () => {
     selected = null;
     app.inert = false;
@@ -286,7 +290,7 @@ app.addEventListener('click', event => {
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
         if (sidebar.classList.contains('open')) toggleNav(false);
-        else if (drawer.isOpen && !get('payment')?.classList.contains('active')) closeDetail();
+        else if (selected && !get('payment')?.classList.contains('active')) closeDetail();
         else if (event.target === search) clearSearch();
     }
     if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('[data-page],tr[data-id]')) {
