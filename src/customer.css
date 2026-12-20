@@ -16,7 +16,8 @@
 #customer-editor .customer-options { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 26px; }
 #customer-editor [role=alert] { color: var(--negative); }
 @media (max-width: 510px) {
-    .customer-fields { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    #customer-editor form { gap: 12px; }
+    .customer-fields { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     #detail wje-tab-panel { padding-inline: 0; }
     #detail .purchase { font-size: 12px; gap: 6px; }
     #detail .purchase wje-img { display: none; }
