@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="room" x1="0" x2=".8" y1="0" y2="1">
+      <stop offset="0%" stop-color="#F4EADC"/>
+      <stop offset="100%" stop-color="#DFCCB6"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#372519" stop-opacity=".36"/>
+      <stop offset=".62" stop-color="#372519" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#372519" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="side" x1="0" x2="1">
+      <stop offset="0%" stop-color="#865238"/>
+      <stop offset="100%" stop-color="#5A3225"/>
+    </linearGradient>
+    <linearGradient id="plank" x1="0" x2="1">
+      <stop offset="0%" stop-color="#B17650"/>
+      <stop offset="50%" stop-color="#885235"/>
+      <stop offset="100%" stop-color="#724328"/>
+    </linearGradient>
+    <linearGradient id="clay" x1="0" x2="1">
+      <stop offset="0%" stop-color="#D78B61"/>
+      <stop offset="50%" stop-color="#A8442D"/>
+      <stop offset="100%" stop-color="#6D2D1B"/>
+    </linearGradient>
+    <linearGradient id="bowl" x1="0" x2="1">
+      <stop offset="0%" stop-color="#B6BD91"/>
+      <stop offset="50%" stop-color="#818D65"/>
+      <stop offset="100%" stop-color="#596847"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#room)" d="M0 0h128v128H0z"/>
+  <ellipse cx="64" cy="109" rx="54" ry="6" fill="url(#shadow)" opacity=".6"/>
+  <g fill="#875A43" opacity=".13">
+    <path d="M42 20h8v88h-8zM103 20h8v88h-8zM25 35h95v7H25zM25 68h95v7H25zM25 101h95v7H25z"/>
+  </g>
+  <path d="M30 15h8v91h-8zM91 15h8v91h-8z" fill="url(#side)"/>
+  <path d="M30 15h2v91h-2zM91 15h2v91h-2z" fill="#B77950"/>
+  <g fill="url(#plank)">
+    <path d="M15 30h98v7H15zM15 63h98v7H15zM15 96h98v7H15z"/>
+  </g>
+  <g fill="#C68C60">
+    <path d="M15 30l7-4h84l7 4zM15 63l7-4h84l7 4zM15 96l7-4h84l7 4z"/>
+  </g>
+  <path d="M46 41h7v21h-7zM60 39h6v23h-6z" fill="#345A57"/>
+  <path d="M53 44h7v18h-7zM67 43l6-2 6 19-6 2z" fill="#EEE6D1"/>
+  <path d="M67 42l6-2 6 20-6 2z" fill="#CE874C"/>
+  <path d="M47 48h5m8-3h6M47 58h5" stroke="#EBD09A" stroke-width="1.3"/>
+  <path d="M71 75h10l-1 6c8 5 6 14 1 14H71c-7 0-7-10 1-14z" fill="url(#clay)"/>
+  <ellipse cx="76" cy="75" rx="5" ry="1.4" fill="#743322"/>
+  <path d="M41 85h22c-2 13-21 13-22 0" fill="url(#bowl)"/>
+  <ellipse cx="52" cy="85" rx="11" ry="2" fill="#465A42"/>
+  <path d="M68 24h22v5H68zM65 19h23v5H65z" fill="#54645A"/>
+  <path d="M68 20h20v3H68zM71 25h19v3H71z" fill="#F6E9CF"/>
+</svg>

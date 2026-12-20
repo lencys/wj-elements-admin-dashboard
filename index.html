@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-gb">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Forma · Store overview</title>
+        <meta name="description" content="Explore a working store dashboard made with WJ Elements. Filter sales, inspect orders and export sample data in your browser.">
+        <link rel="icon" href="./forma.svg" type="image/svg+xml">
+        <script data-base-path="./">
+            try {
+                if (localStorage.getItem('forma.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+            } catch {}
+        </script>
+        <script type="module" src="./src/main.js"></script>
+    </head>
+    <body>
+        <div id="app">
+            <wje-aside id="sidebar" variant="top-start">
+                <div class="rail">
+                    <a class="brand" href="#/overview"><img src="./forma.svg" width="36" height="36" alt="">Forma</a>
+                    <nav aria-label="Store">
+                        <h2>Workspace</h2>
+                        <wje-menu active variant="nav" id="navigation"></wje-menu>
+                        <h2>Quick filters</h2>
+                        <wje-menu active variant="nav" id="shortcuts"></wje-menu>
+                    </nav>
+                    <div class="resources">
+                        <a href="https://elements.webjet.sk/en/" target="_blank" rel="noopener">
+                            <wje-icon name="book"></wje-icon>Documentation<wje-icon name="external-link"></wje-icon>
+                        </a>
+                        <a href="https://github.com/lencys/wj-elements-admin-dashboard" target="_blank" rel="noopener">
+                            <wje-icon name="brand-github"></wje-icon>Source code<wje-icon name="external-link"></wje-icon>
+                        </a>
+                    </div>
+                    <div class="profile">
+                        <wje-avatar initials label="Alex Morgan" aria-hidden="true"></wje-avatar>
+                        <div>Alex Morgan<small>Store manager</small></div>
+                    </div>
+                </div>
+            </wje-aside>
+            <div id="shade" hidden></div>
+            <div class="workspace">
+                <header class="topbar">
+                    <wje-button id="menu" tabindex="-1" fill="link" label="Toggle navigation"><wje-icon slot="icon-only" name="layout-sidebar"></wje-icon></wje-button>
+                    <wje-input variant="default" id="search" tabindex="0" clearable placeholder="Search store…" aria-label="Search orders, customers, products">
+                        <span slot="start"><wje-icon name="search"></wje-icon></span>
+                        <kbd slot="end">⌘ K</kbd>
+                    </wje-input>
+                    <span class="sample">Demo data</span>
+                    <wje-button id="theme" fill="link" label="Switch color theme" title="Switch color theme"><wje-icon slot="icon-only" name="moon"></wje-icon></wje-button>
+                    <wje-button href="https://github.com/lencys/wj-elements-admin-dashboard/generate" target="_blank" id="template">
+                        <wje-icon slot="start" name="brand-github"></wje-icon>Use template
+                    </wje-button>
+                </header>
+                <main>
+                    <div class="page-head">
+                        <h1 tabindex="-1">Overview</h1>
+                        <div class="actions">
+                            <wje-select variant="standard" id="range" aria-label="Reporting period" value="30" portaled>
+                                <template><wje-icon slot="check" name="check"></wje-icon></template>
+                                <wje-option value="7"><wje-icon slot="start" name="calendar"></wje-icon>Last 7 days</wje-option>
+                                <wje-option value="30"><wje-icon slot="start" name="calendar"></wje-icon>Last 30 days</wje-option>
+                                <wje-option value="90"><wje-icon slot="start" name="calendar"></wje-icon>Last 90 days</wje-option>
+                            </wje-select>
+                            <wje-button color="primary" id="export"><wje-icon slot="start" name="download"></wje-icon>Export CSV</wje-button>
+                        </div>
+                    </div>
+                    <section id="insights" aria-label="Store performance"></section>
+                    <section id="records" aria-label="Records"></section>
+                    <footer><span id="dates"></span> <span>Built with <a href="https://elements.webjet.sk/en/">WJ Elements</a></span></footer>
+                </main>
+            </div>
+        </div>
+        <wje-sliding-container id="drawer" variant="over" direction="right" max-width="min(460px, 100vw)" backdrop backdrop-dismiss>
+            <article id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" tabindex="-1"></article>
+        </wje-sliding-container>
+        <noscript>Enable JavaScript to explore this demo store.</noscript>
+    </body>
+</html>

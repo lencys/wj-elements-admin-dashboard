@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="room" x1="0" x2=".8" y1="0" y2="1">
+      <stop offset="0%" stop-color="#EDF0E8"/>
+      <stop offset="100%" stop-color="#C4D0BC"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#372519" stop-opacity=".36"/>
+      <stop offset=".62" stop-color="#372519" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#372519" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="legs" x1="0" x2="1">
+      <stop offset="0%" stop-color="#6D3B25"/>
+      <stop offset="50%" stop-color="#995C34"/>
+      <stop offset="100%" stop-color="#4A2617"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" x2="1">
+      <stop offset="0%" stop-color="#DC8B5C"/>
+      <stop offset="33%" stop-color="#C2663C"/>
+      <stop offset="67%" stop-color="#A64425"/>
+      <stop offset="100%" stop-color="#833119"/>
+    </linearGradient>
+    <linearGradient id="seat" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#F2A679"/>
+      <stop offset="50%" stop-color="#C45931"/>
+      <stop offset="100%" stop-color="#8C311D"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0" x2="1">
+      <stop offset="0%" stop-color="#F3A071"/>
+      <stop offset="33%" stop-color="#DD7347"/>
+      <stop offset="67%" stop-color="#B04722"/>
+      <stop offset="100%" stop-color="#9A361B"/>
+    </linearGradient>
+    <linearGradient id="right" x1="0" x2="1">
+      <stop offset="0%" stop-color="#E69060"/>
+      <stop offset="33%" stop-color="#CC6135"/>
+      <stop offset="67%" stop-color="#A74020"/>
+      <stop offset="100%" stop-color="#7F2C19"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#room)" d="M0 0h128v128H0z"/>
+  <ellipse cx="67" cy="105" rx="54" ry="9" fill="url(#shadow)"/>
+  <path fill="url(#legs)" d="m27 81 8 1-4 23h-5zM88 84h8l5 22h-6zM48 80h6l-3 17h-5zM102 79h6l4 15h-5z"/>
+  <path d="M26 70C17 29 32 19 67 19c41 0 45 14 39 55L88 91H38z" fill="url(#back)"/>
+  <path d="M29 61C24 32 36 23 61 23s39 8 35 40L80 78H38z" fill="url(#seat)"/>
+  <path d="M32 47q0-20 27-21" fill="none" stroke="#FFBE90" opacity=".65" stroke-width="2"/>
+  <path d="M23 70Q63 52 96 65l3 23c-14 9-57 9-76 2z" fill="#973517"/>
+  <path d="M26 72c3-10 50-16 66-8 9 4 11 14 3 19-9 5-57 7-67 1-4-3-4-9-2-12" fill="url(#seat)"/>
+  <path d="M28 71c13 4 47 5 63 0" fill="none" stroke="#FFBC8A" stroke-width="1.5" opacity=".6"/>
+  <path d="M18 53C6 56 14 86 21 91c6 4 16 1 17-5l-3-21C34 55 27 50 18 53" fill="url(#left)"/>
+  <path d="M93 57c10-15 26-8 23 7l-6 21q-1 6-14 9c-9 2-17-2-14-13l4-16q2-6 7-8" fill="url(#right)"/>
+  <path d="M86 78q3-21 15-21M15 66q0-12 9-11" fill="none" stroke="#FFC492" opacity=".5" stroke-width="2" stroke-linecap="round"/>
+</svg>

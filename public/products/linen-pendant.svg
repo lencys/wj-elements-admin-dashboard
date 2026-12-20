@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="room" x1="0" x2=".8" y1="0" y2="1">
+      <stop offset="0%" stop-color="#DEE9E9"/>
+      <stop offset="100%" stop-color="#ACC6C7"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#372519" stop-opacity=".36"/>
+      <stop offset=".62" stop-color="#372519" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#372519" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x1="0" x2="1">
+      <stop offset="0%" stop-color="#D2BC99"/>
+      <stop offset="25%" stop-color="#FFF2D7"/>
+      <stop offset="50%" stop-color="#FFF6DA"/>
+      <stop offset="75%" stop-color="#E2C8A0"/>
+      <stop offset="100%" stop-color="#B3926C"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" x2="1">
+      <stop offset="0%" stop-color="#D9C49E"/>
+      <stop offset="25%" stop-color="#FEF3D8"/>
+      <stop offset="50%" stop-color="#FAE9C7"/>
+      <stop offset="75%" stop-color="#CCA977"/>
+      <stop offset="100%" stop-color="#9C774F"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" x2="1">
+      <stop offset="0%" stop-color="#FFE7AE"/>
+      <stop offset="50%" stop-color="#FFF5DC"/>
+      <stop offset="100%" stop-color="#F8D093"/>
+    </linearGradient>
+    <linearGradient id="cord" x1="0" x2="1">
+      <stop offset="0%" stop-color="#846146"/>
+      <stop offset="50%" stop-color="#BD9B64"/>
+      <stop offset="100%" stop-color="#745237"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#room)" d="M0 0h128v128H0z"/>
+  <ellipse cx="64" cy="116" rx="42" ry="4" fill="url(#shadow)" opacity=".37"/>
+  <path d="M64 0v38" stroke="#41433D" stroke-width="2.8"/>
+  <path d="M59 27h10v13H59z" fill="url(#cord)"/>
+  <path d="M39 72h50l-5 15c-2 16-38 16-40 0z" fill="url(#light)"/>
+  <path d="M22 61h84l-9 24c-10 12-56 12-66 0z" fill="url(#fold)"/>
+  <path d="M17 59q47 12 94 0v13c-12 16-82 16-94 0z" fill="url(#shade)"/>
+  <path d="M51 34c2-3 24-3 26 0l30 19q8 6 4 15c-7 11-87 11-94 0q-4-9 4-15z" fill="url(#shade)"/>
+  <g stroke="#926B48" stroke-width=".8" opacity=".45" fill="none">
+    <path d="M49 35Q36 45 26 59l1 14 8 15M52 34Q39 50 34 62l1 15 7 14M55 33q-9 21-12 30l1 17 4 12M59 33l-6 31 1 17 2 13M64 33v61M69 33l6 31-1 17-2 13M73 33q9 21 12 30l-1 17-4 12M76 34q13 16 18 28l-1 15-7 14M79 35q13 10 23 24l-1 14-8 15"/>
+    <path d="M16 62c15 10 81 10 96 0M18 72c11 12 81 12 92 0M31 85c8 9 58 9 66 0"/>
+  </g>
+  <ellipse cx="64" cy="33" rx="13" ry="2" fill="#A27E56"/>
+</svg>

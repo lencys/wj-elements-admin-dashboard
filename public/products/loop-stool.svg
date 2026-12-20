@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="room" x1="0" x2=".8" y1="0" y2="1">
+      <stop offset="0%" stop-color="#E2EBF9"/>
+      <stop offset="100%" stop-color="#B5C9E0"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#372519" stop-opacity=".36"/>
+      <stop offset=".62" stop-color="#372519" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#372519" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steel" x1="0" x2="1">
+      <stop offset="0%" stop-color="#323735"/>
+      <stop offset="33%" stop-color="#565D5D"/>
+      <stop offset="67%" stop-color="#242A2A"/>
+      <stop offset="100%" stop-color="#151C1E"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="0" x2="1">
+      <stop offset="0%" stop-color="#C78837"/>
+      <stop offset="33%" stop-color="#EEB657"/>
+      <stop offset="67%" stop-color="#D5933D"/>
+      <stop offset="100%" stop-color="#B9782C"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" x2=".8" y1="0" y2="1">
+      <stop offset="0%" stop-color="#FFE4A5"/>
+      <stop offset="100%" stop-color="#F0B051"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#room)" d="M0 0h128v128H0z"/>
+  <ellipse cx="67" cy="106" rx="48" ry="9" fill="url(#shadow)"/>
+  <g fill="none" stroke-width="7.5" stroke-linejoin="round">
+    <path d="M44 40l-6 44c-2 14 49 15 48 2l-5-45" stroke="#262B2B"/>
+    <path d="M34 40l-9 49Q22 105 53 107c21 2 38-1 48-5q6-3 3-13L94 40" stroke="url(#steel)"/>
+    <path d="M28 75Q64 88 100 76" stroke="#404445" stroke-width="5"/>
+    <path d="M32 46l-9 45q-2 12 23 14M93 48l9 41" stroke="#96A29C" stroke-width="1.5" opacity=".8"/>
+  </g>
+  <path d="M25 35q2-12 39-12t39 12v10q1 14-39 15T25 45z" fill="#353A39"/>
+  <path d="M24 33c1-8 12-14 40-14s39 6 40 14v7c0 18-80 18-80 0z" fill="url(#cover)"/>
+  <ellipse cx="64" cy="32" rx="39.7" ry="13.7" fill="url(#top)"/>
+  <path d="M25 34c6 16 72 16 78 0" fill="none" stroke="#FFDF9F" stroke-width="1.5"/>
+</svg>
