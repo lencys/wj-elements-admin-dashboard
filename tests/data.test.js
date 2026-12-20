@@ -1,6 +1,6 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { createData, summarize } from '../src/data.js';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { createData, summarize, promotionPrice } = require('../src/data.js');
 
 const orders = createData(new Date(2024, 2, 12, 0, 5));
 const empty = { revenue: 0, orders: 0, customers: 0, average: 0 };
@@ -86,4 +86,16 @@ test('a dataset with no dates returns empty periods without inventing a date', (
     assert.deepEqual(result.series, []);
     assert.deepEqual(result.priorSeries, []);
     assert.throws(() => summarize(orders, 0), RangeError);
+});
+
+test('a promotion changes the preview while the original order adds its full value to revenue', () => {
+    const data = createData(new Date(2026, 11, 20));
+    const order = data.find(row => row.id === 'ORD-10427');
+    assert.equal(order.product, 'Cove lounge chair');
+    assert.equal(order.status, 'Pending');
+    const before = summarize(data, 30).metrics.revenue;
+    assert.equal(promotionPrice(order.total, 20), 21520);
+    assert.equal(promotionPrice(1001, 15), 851);
+    order.status = 'Paid';
+    assert.equal(summarize(data, 30).metrics.revenue - before, 26900);
 });

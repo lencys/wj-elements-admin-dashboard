@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-gb">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview a discount</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/light.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/styles.css">
+<style>main { max-width: 24rem; margin: 12vh auto; padding: 1rem; }</style>
+<script>window.translations = new Map()</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/wje-master.js"></script>
+
+<main>
+  <h1>Cove lounge chair</h1>
+  <p>Regular price $269.00</p>
+  <wje-slider min="5" max="60" step="5" value="15" aria-label="Discount percentage"></wje-slider>
+  <output aria-live="polite"></output>
+</main>
+
+<script>
+  const slider = document.querySelector('wje-slider')
+  const output = document.querySelector('output')
+
+  function preview(percent) {
+    const cents = Math.round(26900 * (100 - percent) / 100)
+    output.textContent = percent + '% off · $' + (cents / 100).toFixed(2)
+  }
+
+  preview(Number(slider.getAttribute('value')))
+  slider.addEventListener('wje-slider:move', event => preview(event.detail.value))
+</script>
+</html>

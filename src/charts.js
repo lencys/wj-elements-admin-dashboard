@@ -1,5 +1,3 @@
-import { date, escapeText, icon, money } from './format.js';
-
 const metrics = [
     ['revenue', 'Total revenue', 'currency-dollar', 'violet'],
     ['orders', 'Orders', 'shopping-bag', 'blue'],
@@ -151,7 +149,7 @@ function plot(host, {series, priorSeries}) {
     };
 }
 
-export function renderInsights(host, report) {
+function renderInsights(host, report) {
     host.innerHTML = `<div class="metrics">${metrics.map(m => metricCard(report, m)).join('')}</div>
         <div class="charts">
             <wje-card><div class="panel revenue">

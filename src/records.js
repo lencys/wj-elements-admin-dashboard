@@ -3,7 +3,7 @@ const customerFields = ['customer', 'email', 'city'];
 const productFields = ['product', 'category'];
 
 /** Aggregate the whole period before searching so a match never changes a group's totals. */
-export function records(orders, view, query = '', status = 'All') {
+function records(orders, view, query = '', status = 'All') {
     const term = query.trim().toLowerCase();
     const matches = (row, fields) => !term || fields.some(key => row[key].toLowerCase().includes(term));
     const products = view === 'products';
@@ -47,16 +47,19 @@ const productColumns = {
     product: 'Product', category: 'Category', price: 'Unit price (USD)', count: 'Units sold', revenue: 'Revenue (USD)',
 };
 
-function cell(key, value) {
+function csvCell(key, value) {
     if (['total', 'price', 'revenue'].includes(key)) return (value / 100).toFixed(2);
     const text = String(value);
     return /[",\r\n]/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text;
 }
 
 /** Export the supplied rows in their on-screen order, including a header even for an empty view. */
-export function csv(rows, view) {
+function csv(rows, view) {
     const columns = view === 'products' ? productColumns : view === 'customers' ? customerColumns : orderColumns;
     const keys = Object.keys(columns);
-    const lines = rows.map(row => keys.map(key => cell(key, row[key])).join(','));
+    const lines = rows.map(row => keys.map(key => csvCell(key, row[key])).join(','));
     return [Object.values(columns).join(','), ...lines].join('\r\n');
 }
+
+// The optional Node tests exercise the same functions as the browser.
+if (typeof module !== "undefined") module.exports = { csv, records };

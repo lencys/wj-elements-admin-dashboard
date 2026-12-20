@@ -1,3 +1,9 @@
+@font-face {
+    font-family: 'Inter Variable';
+    src: url('../fonts/inter-latin.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
 /* Theme the WJ components through their public design tokens. */
 :root {
     --paper: #fff;
@@ -75,6 +81,7 @@ a { color: inherit; text-decoration: none; }
 :focus-visible, nav wje-menu-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 h1:focus, #detail:focus { outline: none; }
 wje-card { display: block; min-width: 0; }
+wje-card::part(native) { box-sizing: border-box; }
 wje-icon { flex: none; }
 #app { width: 100%; height: 100%; display: grid; grid-template-columns: clamp(215px, 17.4vw, 262px) minmax(0, 1fr); }
 #app.compact { grid-template-columns: 0 100%; }
@@ -190,7 +197,7 @@ td:last-child, td:first-child { color: var(--ink); font-weight: 560; }
 tbody tr { cursor: pointer; }
 tbody tr:hover { background: var(--wash); }
 .identity { gap: 10px; }
-.identity img { border-radius: 8px; }
+.identity wje-img { width: 36px; --wje-img-border-radius: 8px; }
 wje-badge { --wje-badge-padding-inline: 9px; --wje-badge-padding-block: 4px; --wje-badge-height: auto; --wje-font-size-x-small: 11.5px; }
 :root:not([data-theme=dark]) wje-badge { --wje-color-success-9: #08794c; --wje-color-danger-9: #b72b39; --wje-color-warning-11: #855300; }
 td wje-badge { display: inline-block; font-weight: 545; }
@@ -204,7 +211,7 @@ footer a { font-weight: 550; }
 #detail h4 { font-size: 15px; font-weight: 630; margin: 26px 0 10px; }
 #detail p { margin: 8px 0; font-size: 13px; }
 .subject { display: flex; align-items: center; gap: 16px; margin: 24px 0; }
-.subject img { width: 86px; height: 86px; border-radius: 14px; }
+.subject wje-img { width: 86px; --wje-img-border-radius: 14px; }
 .subject wje-avatar { --wje-avatar-size: 64px; --wje-avatar-font-size: 20px; }
 .subject wje-badge { margin-left: auto; }
 dl div, .purchase { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--stroke); }
@@ -274,7 +281,7 @@ dd { font-weight: 520; overflow-wrap: anywhere; }
     td wje-avatar { display: none; }
     #detail { padding: 20px; }
     .subject { gap: 8px; }
-    .subject img { width: 64px; height: 64px; }
+    .subject wje-img { width: 64px; }
     footer { flex-wrap: wrap; }
 }
 /* Pagination uses an inline-size container, so its parent must allocate the width. */
@@ -283,3 +290,4 @@ dd { font-weight: 520; overflow-wrap: anywhere; }
 @media (max-width: 576px) {
     .pager wje-pagination { --wje-pagination-page-button-gap: 2px; --wje-pagination-page-button-width: 28px; }
 }
+#loading { margin: auto; padding: 1.5rem; }

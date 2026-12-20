@@ -64,7 +64,7 @@ const dayMs = 86_400_000;
 const isoDay = timestamp => new Date(timestamp).toISOString().slice(0, 10);
 
 /** Reproduce the same order mix for any end date, including across daylight-saving changes. */
-export function createData(today = new Date()) {
+function createData(today = new Date()) {
     // Capture the user's calendar date before doing all day arithmetic at UTC midnight.
     const end = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
     const orders = [];
@@ -110,7 +110,7 @@ function totals(orders) {
 }
 
 /** Compare two adjacent periods ending on the newest order. Rows stay newest first, points oldest first. */
-export function summarize(orders, days) {
+function summarize(orders, days) {
     if (!Number.isInteger(days) || days < 1) throw new RangeError('Choose a positive number of days.');
     const end = Date.parse(orders[0]?.date);
     const start = orders.length ? isoDay(end - (days - 1) * dayMs) : '';
@@ -144,3 +144,11 @@ export function summarize(orders, days) {
         channels, metrics: totals(current), priorMetrics: totals(previous),
     };
 }
+
+// Prices stay in integer cents. The original amount on a paid order never changes.
+function promotionPrice(cents, discount) {
+    return Math.round(cents * (100 - discount) / 100);
+}
+
+// The optional Node tests exercise the same functions as the browser.
+if (typeof module !== "undefined") module.exports = { createData, summarize, promotionPrice };

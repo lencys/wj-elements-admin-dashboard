@@ -1,5 +1,3 @@
-import { date, escapeText as esc, icon, money, slug } from './format.js';
-
 const statuses = ['Paid', 'Pending', 'Refunded'];
 const colors = { Paid: 'success', Pending: 'warning', Refunded: 'danger' };
 const fields = {
@@ -12,12 +10,12 @@ const labels = {
     email: 'Email', city: 'City', revenue: 'Revenue', category: 'Category', price: 'Unit price',
 };
 
-export function rowId(row) {
+function rowId(row) {
     return row.id || slug(row.email || row.product);
 }
 
 function picture(product) {
-    return `<img src="./products/${slug(product)}.svg" width="36" height="36" alt="">`;
+    return `<wje-img no-lazy src="./products/${slug(product)}.svg" alt=""></wje-img>`;
 }
 
 function badge(status) {
@@ -25,7 +23,7 @@ function badge(status) {
 }
 
 function person(name) {
-    return `<wje-avatar initials label="${esc(name)}" aria-hidden="true"></wje-avatar>`;
+    return `<wje-avatar initials label="${escapeText(name)}" aria-hidden="true"></wje-avatar>`;
 }
 
 function cell(field, row) {
@@ -35,14 +33,14 @@ function cell(field, row) {
         case 'revenue':
         case 'price': return money(value);
         case 'date': return date(value, true);
-        case 'customer': return `<div class="identity">${person(value)}${esc(value)}</div>`;
-        case 'product': return `<div class="identity">${picture(value)}${esc(value)}</div>`;
+        case 'customer': return `<div class="identity">${person(value)}${escapeText(value)}</div>`;
+        case 'product': return `<div class="identity">${picture(value)}${escapeText(value)}</div>`;
         case 'status': return badge(value);
-        default: return esc(value);
+        default: return escapeText(value);
     }
 }
 
-export function statusSelect(status, id, all = false) {
+function statusSelect(status, id, all = false) {
     const choices = all ? ['All', ...statuses] : statuses;
     return `<wje-select id="${id}" aria-label="${all ? 'Filter by status' : 'Payment status'}"
         variant="standard" value="${status}" ${all ? 'portaled' : ''}>
@@ -52,7 +50,7 @@ export function statusSelect(status, id, all = false) {
 }
 
 /** One table pattern for the overview, order history and both directories. */
-export function renderTable(host, rows, { view, status, page, size, sort, ascending }) {
+function renderTable(host, rows, { view, status, page, size, sort, ascending }) {
     const overview = view === 'overview';
     const keys = fields[view] || fields.orders;
     const columns = { ...labels, date: view === 'customers' ? 'Last order' : 'Date',
@@ -69,7 +67,7 @@ export function renderTable(host, rows, { view, status, page, size, sort, ascend
                     ${icon(key !== sort ? 'arrows-sort' : ascending ? 'arrow-up' : 'arrow-down')}</button>`}
             </th>`).join('')}
         </tr></thead><tbody>
-            ${visible.map(row => `<tr tabindex="0" data-id="${rowId(row)}" aria-haspopup="dialog">
+            ${visible.map(row => `<tr tabindex="0" data-id="${rowId(row)}" ${view === 'products' ? '' : 'aria-haspopup="dialog"'}>
                 ${keys.map(key => `<td data-col="${key}">${cell(key, row)}</td>`).join('')}
             </tr>`).join('')}
         </tbody></table></div>` :
@@ -83,18 +81,18 @@ export function renderTable(host, rows, { view, status, page, size, sort, ascend
 }
 
 function facts(items) {
-    return `<dl>${Object.entries(items).map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`;
+    return `<dl>${Object.entries(items).map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeText(value)}</dd></div>`).join('')}</dl>`;
 }
 
 /** Details use the same order records as the totals and CSV export. */
-export function renderDetail(host, row, orders) {
-    const image = row.id || !row.email ? picture(row.product) : person(row.customer);
-    const title = row.id || row.customer || row.product;
-    const type = row.id ? 'Order' : row.email ? 'Customer' : 'Product';
-    const related = orders.filter(o => row.email ? o.email === row.email : o.product === row.product);
+function renderDetail(host, row, orders) {
+    const image = row.id ? picture(row.product) : person(row.customer);
+    const title = row.id || row.customer;
+    const type = row.id ? 'Order' : 'Customer';
+    const related = row.id ? [] : orders.filter(o => o.email === row.email);
     host.innerHTML = `<h2 id="detail-title">${type} details</h2>
-        <div class="subject">${image}<div><h3>${esc(title)}</h3>
-            <p>${row.id ? date(row.date, true) : esc(row.email || row.category)}</p></div>
+        <div class="subject">${image}<div><h3>${escapeText(title)}</h3>
+            <p>${row.id ? date(row.date, true) : escapeText(row.email)}</p></div>
             ${row.id ? badge(row.status) : ''}</div>
         ${row.id ? `
             <h4>Purchase</h4>
@@ -108,8 +106,7 @@ export function renderDetail(host, row, orders) {
             <div class="actions"><wje-button id="cancel">Cancel</wje-button>
                 <wje-button color="primary" id="save">Save changes</wje-button></div>`
             : `<h4>Selected period</h4>
-            ${facts(row.email ? { City: row.city, Orders: row.count, Revenue: money(row.revenue) }
-                : { 'Unit price': money(row.price), 'Units sold': row.count, Revenue: money(row.revenue) })}
+            ${facts({ City: row.city, Orders: row.count, Revenue: money(row.revenue) })}
             <h4>Orders (${related.length})</h4>
             ${related.map(order => `<a class="purchase" href="#/orders/${order.id}">
                 <span>${order.id}<small>${date(order.date, true)}</small></span>${badge(order.status)}

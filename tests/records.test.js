@@ -1,6 +1,6 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { csv, records } from '../src/records.js';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { csv, records } = require('../src/records.js');
 
 const lamp = {
     id: 'ORD-44', date: '2026-03-16', customer: 'Eva Rossi', email: 'eva@example.com', city: 'Denver',
