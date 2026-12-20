@@ -27,6 +27,18 @@ Press **⌘ K** or **Ctrl K** to search and **Esc** to close a detail panel. Foc
 
 [Profile](docs/customer.png) · [Order history](docs/customer-orders.png) · [Edit form](docs/edit-customer.png)
 
+## Add a custom tag to a CMS
+
+[Open the two-product demo](https://lencys.github.io/wj-elements-admin-dashboard/examples/product-discount.html) or double-click [examples/product-discount.html](examples/product-discount.html). Both sliders run independently. Change the chair's discount to 20% and its price becomes $215.20. The lamp stays at $151.20.
+
+The site developer adds the stylesheet and module from that file to the page template once. The module extends `WJElement`, renders a `wje-slider` inside each instance and registers `product-discount`. In the HTML view of a compatible WYSIWYG editor, the author can then insert just this markup.
+
+```html
+<product-discount price="269" discount="15">Cove lounge chair</product-discount>
+```
+
+Set `price` in US dollars. Use a `discount` of 5 to 60 in steps of 5, or omit it for 15%. Save and reopen the page to check that the editor and CMS preserve the tag and both attributes. Keep scripts in the site template. A separate editor preview frame also needs the module if you want to see the interactive control there.
+
 ## Make it yours
 
 Start small with the [single-file discount example](examples/discount.html) or change the store name beside the logo in [index.html](index.html). Save and refresh your browser. The full app uses local classic scripts so the browser can open the files directly from disk. Only the WJ module and its assets come from the versioned CDN.

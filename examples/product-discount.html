@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-gb">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One custom tag, two products · Forma</title>
+<style>
+  body { margin: 0; background: #f6f7fb; color: #191d32; font: 1rem/1.5 system-ui, sans-serif; }
+  main { max-width: 46rem; margin: 10vh auto; padding: 1rem; }
+  h1 { font-size: clamp(1.6rem, 5vw, 2.25rem); letter-spacing: -.035em; margin: 0; }
+  p { color: #535b71; margin: .5rem 0 1.5rem; }
+  section { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  product-discount { background: white; padding: 1.5rem; border: 1px solid #e1e4ee; border-radius: 1rem; }
+  a { color: #5836cd; }
+</style>
+
+<!-- The developer loads this once in the site template. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/light.css">
+
+<script type="module">
+  import WJElement from 'https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/wje-element.js'
+  import 'https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/wje-slider.js'
+
+  class ProductDiscount extends WJElement {
+    static observedAttributes = ['price', 'discount']
+
+    static cssStyleSheet = `
+      :host { display: block; }
+      wje-slider { margin-block: 1.5rem; }
+      output { display: block; font-weight: 600; }
+    `
+
+    setupAttributes() {
+      this.isShadowRoot = 'open'
+    }
+
+    draw(context, store, { price, discount = 15 }) {
+      this.cents = Math.round(Number(price) * 100)
+      const percent = Number(discount)
+      if (!Number.isSafeInteger(this.cents) || this.cents < 1 ||
+          percent < 5 || percent > 60 || percent % 5 !== 0) {
+        return '<slot></slot> · Check the price and discount.'
+      }
+
+      return `
+        <strong><slot></slot></strong>
+        <p>Regular price $${(this.cents / 100).toFixed(2)}</p>
+        <wje-slider min="5" max="60" step="5" value="${percent}"
+          aria-label="Discount percentage"></wje-slider>
+        <output aria-live="polite"></output>
+      `
+    }
+
+    afterDraw(root) {
+      const slider = root.querySelector('wje-slider')
+      if (!slider) return
+
+      const output = root.querySelector('output')
+      const preview = percent => {
+        const sale = Math.round(this.cents * (100 - percent) / 100)
+        output.textContent = `${percent}% off · $${(sale / 100).toFixed(2)}`
+      }
+
+      preview(slider.value)
+      slider.addEventListener('wje-slider:move', event => preview(event.detail.value))
+    }
+  }
+
+  ProductDiscount.define('product-discount')
+</script>
+
+<main>
+  <h1>One custom tag, two products</h1>
+  <p>Move either slider. Each product calculates its own sale price.</p>
+  <section>
+    <!-- These two tags are the only markup the editor needs. -->
+    <product-discount price="269" discount="15">Cove lounge chair</product-discount>
+    <product-discount price="189" discount="20">Arc floor lamp</product-discount>
+  </section>
+  <p><a href="https://github.com/lencys/wj-elements-admin-dashboard/blob/main/examples/product-discount.html">View source</a> · <a href="https://lencys.github.io/wj-elements-admin-dashboard/#/products/cove-lounge-chair">Open the dashboard</a></p>
+</main>
+</html>
