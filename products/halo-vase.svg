@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="room" x1="0" x2=".8" y1="0" y2="1">
+      <stop offset="0%" stop-color="#FFEDDF"/>
+      <stop offset="100%" stop-color="#EAC5AB"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#372519" stop-opacity=".36"/>
+      <stop offset=".62" stop-color="#372519" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#372519" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ceramic" x1="0" x2="1">
+      <stop offset="0%" stop-color="#426C68"/>
+      <stop offset="25%" stop-color="#729991"/>
+      <stop offset="50%" stop-color="#628780"/>
+      <stop offset="75%" stop-color="#3F6764"/>
+      <stop offset="100%" stop-color="#244946"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#26423F"/>
+      <stop offset="50%" stop-color="#5D8077"/>
+      <stop offset="100%" stop-color="#95ACA0"/>
+    </linearGradient>
+    <linearGradient id="neck" x1="0" x2="1">
+      <stop offset="0%" stop-color="#42655F"/>
+      <stop offset="33%" stop-color="#86A79D"/>
+      <stop offset="67%" stop-color="#557A70"/>
+      <stop offset="100%" stop-color="#274E4B"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#room)" d="M0 0h128v128H0z"/>
+  <ellipse cx="68" cy="108" rx="43" ry="8" fill="url(#shadow)"/>
+  <path d="M46 26v14h36V26z" fill="url(#neck)"/>
+  <path d="M47 22h34v9H47z" fill="url(#neck)"/>
+  <ellipse cx="64" cy="22" rx="17" ry="3.7" fill="#98B2A7"/>
+  <ellipse cx="64" cy="22" rx="13.8" ry="2.35" fill="#25423F"/>
+  <path fill="url(#rim)" fill-rule="evenodd" d="M64 32a36 35 0 1 0 .1 0M64 50a16 18 0 1 1-.1 0"/>
+  <path fill="url(#ceramic)" fill-rule="evenodd" d="M47 30c-2 6-25 8-26 35-1 22 17 35 24 36v5c0 5 38 5 38 0v-5c7-1 25-14 24-36-1-27-24-29-26-35zm11 18c-23 0-23 40 0 40 24 0 24-40 0-40z"/>
+  <path d="M44 38Q26 47 27 68" fill="none" stroke="#C9DFD1" opacity=".4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M44 101q21 6 41-.5" fill="none" stroke="#193C37" opacity=".34" stroke-width="1.5"/>
+</svg>

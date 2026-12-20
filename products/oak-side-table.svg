@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="room" x1="0" x2=".8" y1="0" y2="1">
+      <stop offset="0%" stop-color="#F1ECF5"/>
+      <stop offset="100%" stop-color="#D6CDDF"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#372519" stop-opacity=".36"/>
+      <stop offset=".62" stop-color="#372519" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#372519" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" x2="1">
+      <stop offset="0%" stop-color="#AF6F37"/>
+      <stop offset="25%" stop-color="#E4AE6B"/>
+      <stop offset="50%" stop-color="#C68443"/>
+      <stop offset="75%" stop-color="#A25E29"/>
+      <stop offset="100%" stop-color="#754222"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" x2=".82" y1="0" y2="1">
+      <stop offset="0%" stop-color="#F6CA8F"/>
+      <stop offset="100%" stop-color="#D99959"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" x2="1">
+      <stop offset="0%" stop-color="#A36332"/>
+      <stop offset="25%" stop-color="#C28245"/>
+      <stop offset="50%" stop-color="#CC8F51"/>
+      <stop offset="75%" stop-color="#B57038"/>
+      <stop offset="100%" stop-color="#74401F"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#room)" d="M0 0h128v128H0z"/>
+  <ellipse cx="70" cy="106" rx="43" ry="9" fill="url(#shadow)"/>
+  <path d="M37 42h54l2 56c0 12-58 12-58 0z" fill="url(#wood)"/>
+  <g stroke="#613014" opacity=".53" stroke-width="2" fill="none">
+    <path d="M39 42l-1.6 59M43 42l-1.3 61M48 42l-1 62.5M54 43l-.7 62.5M61 44l-.3 62.2M68 45l.4 61M75 44l.6 61.5M81 44l1.2 60M86 43l1.5 59.5M89 42l1.6 58"/>
+  </g>
+  <path d="M37 39h54v20c-18 6-37 5-54-1" fill="#6A381B" opacity=".26"/>
+  <path d="M12 37v11c0 18 104 18 104 0V37z" fill="url(#edge)"/>
+  <ellipse cx="64" cy="37" rx="52" ry="15.3" fill="url(#top)"/>
+  <path d="M20 31q22-4 64 1t30 2M29 36q11-3 32 0t45 3M41 25q13 2 28 1t26 1M15 42q19-4 41-1t48 5M31 48q16-2 33 0" fill="none" stroke="#AB622E" stroke-width="1" opacity=".28"/>
+  <path d="M12.5 37c0 19 103 20 103 0" fill="none" stroke="#FFE1B1" stroke-width="1.5" opacity=".62"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="room" x1="0" x2=".8" y1="0" y2="1">
+      <stop offset="0%" stop-color="#F4EBDF"/>
+      <stop offset="100%" stop-color="#E1CEB8"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#372519" stop-opacity=".36"/>
+      <stop offset=".62" stop-color="#372519" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#372519" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="foot" x1="0" x2="1">
+      <stop offset="0%" stop-color="#413F36"/>
+      <stop offset="33%" stop-color="#766F60"/>
+      <stop offset="67%" stop-color="#423E35"/>
+      <stop offset="100%" stop-color="#302F2B"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" x2="1">
+      <stop offset="0%" stop-color="#FFE8BA"/>
+      <stop offset="33%" stop-color="#DCA95E"/>
+      <stop offset="67%" stop-color="#A46930"/>
+      <stop offset="100%" stop-color="#754322"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" x2=".8" y1="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF6"/>
+      <stop offset="50%" stop-color="#FFF3C9"/>
+      <stop offset="100%" stop-color="#EEC584"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#room)" d="M0 0h128v128H0z"/>
+  <ellipse cx="46" cy="111" rx="35" ry="7" fill="url(#shadow)"/>
+  <path d="M19 106v3c1 6 36 6 37 0v-3" fill="url(#foot)"/>
+  <ellipse cx="37.5" cy="106" rx="18.5" ry="4.3" fill="#777367"/>
+  <ellipse cx="37.5" cy="106.5" rx="18.4" ry="3.7" fill="#504F44"/>
+  <path d="M37 106V51c0-22 8-34 25-34 16 0 24 11 24 26" stroke="#484439" stroke-width="4" fill="none"/>
+  <path d="M36 103V51c0-21 7-35 26-35 13 0 23 10 23 24" stroke="#A1977F" stroke-width="1" fill="none"/>
+  <path d="M35 69h4v11h-4zM82 34h8v11h-8z" fill="url(#shade)"/>
+  <path d="M60 62c0-16 12-24 26-24s25 10 25 24z" fill="url(#shade)"/>
+  <ellipse cx="85.5" cy="62" rx="25.5" ry="5.3" fill="#975F2C"/>
+  <ellipse cx="85.5" cy="61.4" rx="23" ry="3.7" fill="#FFEDA3"/>
+  <path d="M71 61Q86 57 101 61C98 80 74 80 71 61" fill="url(#glass)"/>
+  <path d="M65 55q4-11 16-14" stroke="#FFF0C8" stroke-opacity=".62" fill="none" stroke-width="2" stroke-linecap="round"/>
+</svg>
