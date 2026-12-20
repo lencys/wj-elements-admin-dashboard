@@ -92,17 +92,17 @@ async function editCustomer(row, directory, saved) {
                     <wje-option value="Wholesale">Wholesale</wje-option>
                 </wje-select>
             </div>
-            <div class="customer-options">
-                <span id="contact-method">Preferred contact</span>
-                <wje-radio-group name="contact" aria-labelledby="contact-method" inline required>
+            <div class="customer-preferences">
+                <wje-radio-group name="contact" label="Preferred contact" required>
                     <wje-radio value="Email">Email</wje-radio>
                     <wje-radio value="Phone">Phone</wje-radio>
                     <wje-radio value="Text">Text</wje-radio>
                 </wje-radio-group>
-            </div>
-            <div class="customer-options">
-                <wje-toggle name="newsletter" color="primary" ${profile.newsletter ? 'checked' : ''}>Email newsletter</wje-toggle>
-                <wje-checkbox name="wrap" color="primary" ${profile.wrap ? 'checked' : ''}>Gift wrap orders</wje-checkbox>
+                <div class="customer-options" role="group" aria-labelledby="preferences-label">
+                    <wje-label id="preferences-label">Preferences</wje-label>
+                    <wje-toggle name="newsletter" color="primary" ${profile.newsletter ? 'checked' : ''}>Email newsletter</wje-toggle>
+                    <wje-checkbox name="wrap" color="primary" ${profile.wrap ? 'checked' : ''}>Gift wrap orders</wje-checkbox>
+                </div>
             </div>
             <wje-textarea label="Delivery notes" name="notes" variant="standard" rows="3" maxlength="300"
                 value="${escapeText(profile.notes)}"></wje-textarea>

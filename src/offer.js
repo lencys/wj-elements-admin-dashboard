@@ -60,27 +60,29 @@ const offers = (() => {
         dialog.headline = previous ? 'Edit promotion' : 'Create promotion';
         dialog.innerHTML = `
             <form aria-label="Product promotion">
-                <div class="offer-options">
-                    <div class="offer-design">
-                        <div class="offer-preview">
-                            <div class="offer-photo"></div>
-                            <div>
-                                <wje-badge color="primary"></wje-badge>
-                                <h3>${escapeText(product.product)}</h3>
-                                <output></output> <s>${money(product.price)}</s>
-                            </div>
+                <div class="offer-preview">
+                    <div class="offer-photo"></div>
+                    <div>
+                        <div class="offer-color">
+                            <wje-badge color="primary"></wje-badge>
+                            <wje-dropdown placement="bottom-end" offset="6">
+                                <wje-button slot="trigger" label="Edit badge color" title="Edit badge color">
+                                    ${icon('pencil', 'icon-only')}
+                                </wje-button>
+                                <wje-color-picker input-editable color="${draft.color}" swatches="${palette}" aria-label="Badge color"></wje-color-picker>
+                            </wje-dropdown>
                         </div>
-                        <div class="actions">
-                            <b>Discount <span></span></b>
-                            <wje-toggle color="primary" ${draft.active ? 'checked' : ''}>Active</wje-toggle>
-                        </div>
-                        <wje-slider min="5" max="60" step="5" value="${draft.discount}" aria-label="Discount percentage"></wje-slider>
-                    </div>
-                    <div class="offer-color">
-                        <b>Badge color</b>
-                        <wje-color-picker input-editable color="${draft.color}" swatches="${palette}" aria-label="Badge color"></wje-color-picker>
                         <small role="alert"></small>
+                        <h3>${escapeText(product.product)}</h3>
+                        <output></output> <s>${money(product.price)}</s>
                     </div>
+                </div>
+                <div class="offer-design">
+                    <div class="actions">
+                        <b>Discount <span></span></b>
+                        <wje-toggle color="primary" ${draft.active ? 'checked' : ''}>Active</wje-toggle>
+                    </div>
+                    <wje-slider min="5" max="60" step="5" value="${draft.discount}" aria-label="Discount percentage"></wje-slider>
                 </div>
                 <div class="offer-upload">
                     <div class="actions">
@@ -103,7 +105,8 @@ const offers = (() => {
         const badge = find('wje-badge');
         const error = find('.offer-upload [role=alert]');
         const picker = find('wje-color-picker');
-        const colorError = find('.offer-color [role=alert]');
+        const dropdown = find('wje-dropdown');
+        const colorError = find('.offer-preview [role=alert]');
         const original = find('#offer-original');
 
         function preview() {
@@ -183,11 +186,18 @@ const offers = (() => {
         };
         showPhoto();
         preview();
-        // The picker measures its color area on first render, once the dialog is visible.
+        // The color area needs a visible dropdown to measure its size on first render.
         picker.remove();
-        dialog.afterOpen = () => colorError.before(picker);
+        dropdown.addEventListener('wje-dropdown:open', () => dropdown.append(picker), { once: true });
         document.body.append(dialog);
         await dialog.updateComplete;
+        dialog.dialog.addEventListener('cancel', event => {
+            if (dropdown.classList.contains('active')) {
+                event.preventDefault();
+                dropdown.onClose();
+                dropdown.querySelector('[slot=trigger]').focus();
+            }
+        });
         window.addEventListener('popstate', cancel);
         dialog.dialog.addEventListener('close', () => {
             window.removeEventListener('popstate', cancel);

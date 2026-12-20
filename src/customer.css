@@ -1,7 +1,7 @@
 #detail wje-tab-group { display: block; }
 .customer-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .customer-name small { margin-top: 4px; }
-#detail .customer-options { display: grid; gap: 12px; }
+.customer-options { display: grid; align-content: start; gap: 10px; }
 #detail .customer-options div { display: flex; align-items: center; gap: 10px; }
 #detail .customer-options wje-icon { color: var(--muted); }
 #detail .delivery-note { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; padding: 14px; color: var(--text); }
@@ -13,7 +13,8 @@
 #customer-editor::part(dialog) { color: var(--ink); animation-duration: 160ms; }
 #customer-editor form, .customer-fields { display: grid; gap: 16px; }
 .customer-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#customer-editor .customer-options { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 26px; }
+.customer-preferences { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+.customer-preferences wje-radio-group { --wje-radio-margin-top: 10px; --wje-radio-margin-bottom: 0; }
 #customer-editor [role=alert] { color: var(--negative); }
 @media (max-width: 510px) {
     #customer-editor form { gap: 12px; }

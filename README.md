@@ -6,12 +6,12 @@ A free store dashboard built with [WJ Elements](https://github.com/lencys/wj-ele
 
 [![Forma dashboard with a revenue chart, sales channels and recent orders](docs/overview.png)](https://lencys.github.io/wj-elements-admin-dashboard/)
 
-[Dark theme](docs/dark.png) · [Order detail](docs/order.png) · [Mobile layout](docs/mobile.png) · [Promotion editor](docs/promotion.png)
+[Dark theme](docs/dark.png) · [Order detail](docs/order.png) · [Mobile layout](docs/mobile.png) · [Promotion editor](docs/promotion.png) · [Badge color picker](docs/badge-color.png)
 
 ## Try a promotion and a payment
 
 1. Open **Products** and select the [Cove lounge chair](https://lencys.github.io/wj-elements-admin-dashboard/#/products/cove-lounge-chair). Click **Create promotion** and move the slider from 15% to 20%. The preview drops from $269 to $215.20.
-2. Pick a badge color on the spectrum or enter a hex code such as `#087456`. Try the opacity slider and optionally add a photo. Click **Save promotion** and look for the confirmation toast. Use **Edit promotion** to pause it.
+2. Click the pencil next to the discount badge. Pick a color on the spectrum or enter a hex code such as `#087456`. Try the opacity slider. Press **Esc** to close the picker and optionally add a photo. Click **Save promotion** and look for the confirmation toast. Use **Edit promotion** to pause it.
 3. Open **ORD-10427** under **Recent orders**. This buyer ordered before the promotion, so the amount is still $269. Set the payment to **Paid** and save. Revenue increases by the original $269.
 4. Click **Reset demo** at the bottom of the page to clear your edits.
 
